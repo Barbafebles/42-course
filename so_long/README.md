@@ -1,34 +1,26 @@
-# so_long — 42 Madrid
+# so_long
 
-**Estado:** terminado (trabajo académico).
+Juego 2D en C con temática de carreras: recoge todos los cascos y llega a la salida.
 
-Juego 2D programado en C como parte del programa de 42 Madrid.
+![Partida de so_long: un coche de Fórmula 1 entre gradas, con cascos por recoger y la meta](./captura.png)
 
-## Qué se trabaja
+## Uso
 
-- Carga y validación de mapas.
-- Movimiento del personaje, coleccionables y salida.
-- Renderizado gráfico con la biblioteca MLX42.
-- Organización del código en módulos y gestión de errores.
-
-## Código
-
-Los fuentes están en [`src/`](./src), los mapas en [`Maps/`](./Maps) y los recursos gráficos en [`xpm/`](./xpm). El proyecto incluye un `Makefile`.
-
-Este trabajo sigue un enunciado académico de 42 Madrid.
-
-## Compilar y ejecutar
-
-Requiere compilador C, Make, CMake, GLFW y soporte gráfico OpenGL. MLX42 está incluida en el repositorio. Desde este directorio:
+Necesitas `make`, `cmake` y un compilador de C. El sistema operativo se detecta solo y, si no tienes GLFW, se descarga al compilar.
 
 ```sh
-# Linux, con las dependencias instaladas
-make OS=LINUX
-./so_long Maps/map.ber
+make
+./so_long Maps/lady.ber
 ```
 
-Para macOS el Makefile admite `make OS=MACOS` y busca GLFW en `/opt/homebrew/opt/glfw/lib`; esa ruta puede necesitar adaptación en otros equipos. Los requisitos detallados de la biblioteca se encuentran en [MLX42](./MLX42/README.md).
+Muévete con `WASD` o las flechas y cierra con `Esc`. Ejecuta el juego desde esta carpeta para que encuentre las imágenes.
 
-## Verificación 
-   
-Auditoría del 11 de octubre de 2026: `make` se detuvo porque el entorno Linux utilizado no tiene CMake. La autora confirma que el juego funciona en su entorno. La auditoría no pudo reproducir la compilación completa ni la ejecución gráfica, y no validó todos los mapas. Las capturas del juego están pendientes de añadir. Los mapas incluidos permiten preparar pruebas de validación; los tests de MLX42 corresponden a la biblioteca y no constituyen una suite del juego.
+## Mapas
+
+Son archivos `.ber` de texto: `1` muro, `0` suelo, `P` jugador, `C` coleccionable y `E` salida. Antes de empezar se comprueba que el mapa sea rectangular, esté cerrado y se pueda completar. En [`Maps/`](./Maps) hay mapas válidos y otros con errores para probar la validación.
+
+## Qué aprendí
+
+- Dibujar y gestionar el teclado con [MLX42](https://github.com/codam-coding-college/MLX42), incluida en el repositorio.
+- Comprobar con una búsqueda de caminos si un mapa tiene solución.
+- Dividir un programa en módulos y gestionar errores.

@@ -18,7 +18,7 @@
 # include <string.h>
 # include <unistd.h>
 
-int	ft_format(char *format, va_list arguments);
+int	ft_format(char *format, va_list *arguments);
 int	ft_putchar_pf(char c);
 int	ft_putnbr_pf(int n);
 int	ft_puthexa_pf(unsigned int hexa, char form);

@@ -12,23 +12,23 @@
 
 #include "ft_printf.h"
 
-int	ft_format(char *format, va_list arguments)
+int	ft_format(char *format, va_list *arguments)
 {
 	int	counter;
 
 	counter = 0;
 	if (*format == 'c')
-		counter += ft_putchar_pf(va_arg(arguments, int));
+		counter += ft_putchar_pf(va_arg(*arguments, int));
 	else if (*format == 's')
-		counter += ft_putstr_pf(va_arg(arguments, char *));
+		counter += ft_putstr_pf(va_arg(*arguments, char *));
 	else if (*format == 'p')
-		counter += ft_putptr_pf(va_arg(arguments, unsigned long long));
+		counter += ft_putptr_pf(va_arg(*arguments, unsigned long long));
 	else if (*format == 'x' || *format == 'X')
-		counter += ft_puthexa_pf(va_arg(arguments, unsigned int), *format);
+		counter += ft_puthexa_pf(va_arg(*arguments, unsigned int), *format);
 	else if (*format == 'd' || *format == 'i')
-		counter += ft_putnbr_pf(va_arg(arguments, int));
+		counter += ft_putnbr_pf(va_arg(*arguments, int));
 	else if (*format == 'u')
-		counter += ft_putunit_pf(va_arg(arguments, unsigned int));
+		counter += ft_putunit_pf(va_arg(*arguments, unsigned int));
 	else if (*format == '%')
 		counter += ft_putchar_pf(*format);
 	else
@@ -50,7 +50,7 @@ int	ft_printf(char const *format, ...)
 			++format;
 			if (*format == '\0')
 				break ;
-			counter += ft_format((char *)format, arguments);
+			counter += ft_format((char *)format, &arguments);
 		}
 		else
 			counter += ft_putchar_pf(*format);
