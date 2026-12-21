@@ -16,20 +16,26 @@ CC = gcc
 
 CFLAGS = -Wall -Werror -Wextra
 
-# Descomentar la línea del sistema operativo que estés usando
-#OS = MACOS
-OS = LINUX
+# Detecta el sistema operativo (se puede forzar con make OS=MACOS u OS=LINUX)
+ifeq ($(shell uname -s), Darwin)
+    OS = MACOS
+else
+    OS = LINUX
+endif
+
+# Usa la GLFW que descarga MLX42; si no existe, la instalada en el sistema
+GLFW = $(shell find $(MLX42_PATH)/build -name libglfw3.a 2>/dev/null | grep . || echo -L/opt/homebrew/lib -L/usr/local/lib -lglfw)
 
 # Configuración para macOS
 ifeq ($(OS), MACOS)
     FRAMEWORKS = -framework Cocoa -framework OpenGL -framework IOKit
-    MLX_FLAGS = -lglfw -L"/opt/homebrew/opt/glfw/lib"
+    MLX_FLAGS = $(GLFW)
 endif
 
 # Configuración para Linux
 ifeq ($(OS), LINUX)
     FRAMEWORKS =
-    MLX_FLAGS = -ldl -lglfw -pthread -lm
+    MLX_FLAGS = $(GLFW) -ldl -pthread -lm
 endif
 
 MLX42_PATH = MLX42

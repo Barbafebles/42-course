@@ -1,20 +1,26 @@
-# ft_printf — 42 Madrid
+# ft_printf
 
-Trabajo formativo terminado, según confirmación de la autora. Implementación de una parte de `printf`: `%c`, `%s`, `%p`, `%d`, `%i`, `%u`, `%x`, `%X` y `%%`.
+Mi versión de `printf`. Admite `%c`, `%s`, `%p`, `%d`, `%i`, `%u`, `%x`, `%X` y `%%`, y devuelve el número de caracteres escritos. No admite anchura, precisión ni flags.
 
-## Conceptos
-
-Funciones variádicas con `va_list`, conversión de números, recursión y recuento de caracteres escritos. No implementa todas las opciones de la función estándar: anchura, precisión y flags no están soportados.
-
-## Compilar y utilizar
-
-Desde este directorio, con Make y un compilador C:
+## Uso
 
 ```sh
-make
-cc -Wall -Wextra -Werror -I. ejemplo.c libftprintf.a -o ejemplo
-./ejemplo
+make    # genera libftprintf.a
+cc -I. ejemplo.c libftprintf.a -o ejemplo
 ```
 
-El archivo `ejemplo.c` debe incluir `ft_printf.h` y definir `main`. `make clean` elimina objetos y `make fclean` también la biblioteca.  
+```c
+#include "ft_printf.h"
 
+int	main(void)
+{
+	ft_printf("%s tiene %d puntos (0x%x)\n", "Ana", 42, 42);
+	return (0);
+}
+```
+
+## Qué aprendí
+
+- Funciones con un número variable de argumentos (`va_list`).
+- Convertir números a decimal y hexadecimal con recursión.
+- Portabilidad: `va_list` se pasa por puntero para que funcione igual en Intel y en Apple Silicon.

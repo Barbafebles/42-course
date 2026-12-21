@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run with: python3 tests/regression.py [--sanitize]. Requires GCC on Linux."""
+"""Run with: python3 tests/regression.py [--sanitize]. Works on Linux and macOS."""
 import argparse
 import os
 from pathlib import Path
@@ -42,17 +42,15 @@ GNL = r'''
 #include "get_next_line.h"
 #include <assert.h>
 static int calls, live, fail_at;
-void *__real_malloc(size_t n);
-void __real_free(void *p);
-void *__wrap_malloc(size_t n) {
+void *test_malloc(size_t n) {
     if (++calls == fail_at) return NULL;
-    void *p = __real_malloc(n);
+    void *p = malloc(n);
     if (p) live++;
     return p;
 }
-void __wrap_free(void *p) {
+void test_free(void *p) {
     if (p) live--;
-    __real_free(p);
+    free(p);
 }
 int main(int argc, char **argv) {
     assert(argc == 2);
@@ -60,7 +58,7 @@ int main(int argc, char **argv) {
     char *line;
     while ((line = get_next_line(STDIN_FILENO))) {
         if (!fail_at) fputs(line, stdout);
-        __wrap_free(line);
+        test_free(line);
     }
     assert(get_next_line(-1) == NULL);
     assert(live == 0);
@@ -93,9 +91,14 @@ with tempfile.TemporaryDirectory(prefix="42-regression-") as temp:
     test.write_text(GNL)
     exe = temp / "gnl"
     folder = ROOT / "get_next_line"
-    run(["gcc", *FLAGS, "-D", "BUFFER_SIZE=42", "-I" + str(folder), str(test),
-         str(folder / "get_next_line.c"), str(folder / "get_next_line_utils.c"),
-         "-Wl,--wrap=malloc", "-Wl,--wrap=free", "-o", str(exe)])
+    objects = []
+    # Redirect malloc/free in the sources under test to count live blocks.
+    for name in ["get_next_line", "get_next_line_utils"]:
+        obj = temp / (name + ".o")
+        run(["gcc", *FLAGS, "-DBUFFER_SIZE=42", "-Dmalloc=test_malloc", "-Dfree=test_free",
+             "-I" + str(folder), "-c", str(folder / (name + ".c")), "-o", str(obj)])
+        objects.append(str(obj))
+    run(["gcc", *FLAGS, "-DBUFFER_SIZE=42", "-I" + str(folder), str(test), *objects, "-o", str(exe)])
     for content in ["", "uno\ndos\n", "uno\n\ndos", "x" * 10000 + "\nfin"]:
         result = run([str(exe), "0"], input=content, text=True, capture_output=True)
         assert result.stdout == content

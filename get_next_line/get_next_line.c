@@ -124,30 +124,3 @@ char	*get_next_line(int fd)
 	str = newrest(str);
 	return (line);
 }
-/*
-void leaks(void)
-{
-	system("leaks a.out");
-}
-*/
-/*
-int  main()
-{
-	int fd;
-	char *line;
-
-	fd = open("hola.txt", O_RDONLY);
-	if(fd < 0)
-		return 0;
-	while(1)
-	{
-		line = get_next_line(fd);
-		//if (line == NULL)
-		//	break ;
-		printf("%s", line);
-		free(line);
-	}
-	close(fd);
-	return 0;
-}
-*/

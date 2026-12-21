@@ -1,31 +1,33 @@
-# Ejercicios y trabajos formativos de 42 Madrid
+# 42 Madrid · Proyectos en C
 
-Este repositorio reúne código y ejercicios desarrollados durante mi formación en **42 Madrid**. Son trabajos académicos con enunciados definidos por el programa; aquí los presento como parte de mi aprendizaje, no como experiencia profesional.
+Proyectos que hice en [42 Madrid](https://www.42madrid.com/), una escuela de programación sin clases ni profesores: se aprende resolviendo proyectos y revisando el código entre estudiantes.
 
-## Trabajos terminados
+## Proyectos
 
-| Trabajo | En qué consiste | Conceptos practicados |
+| Proyecto | Qué es | Qué practiqué |
 | --- | --- | --- |
-| [so_long](./so_long) | Juego 2D con mapas, movimiento y elementos coleccionables. | C, estructuras, validación de mapas y gráficos |
-| [push_swap](./push_swap_final) | Ordenación de números mediante operaciones sobre dos pilas. | Algoritmos, estructuras de datos y optimización |
-| [libft](./libft) | Biblioteca de funciones en C. | Memoria, cadenas y funciones de utilidad |
-| [get_next_line](./get_next_line) | Lectura de archivos línea a línea. | Lectura con descriptores y memoria dinámica |
-| [ft_printf](./ft_printf) | Implementación de formatos básicos de salida. | Funciones variádicas y conversión de formatos |
-| [minitalk](./minitalk%20final) | Comunicación entre procesos mediante señales. | Señales Unix, codificación de mensajes y sincronización |
+| [so_long](./so_long) | Juego 2D con mapas, coleccionables y salida | Gráficos con MLX42, validación de mapas, búsqueda de caminos |
+| [push_swap](./push_swap) | Ordena números usando dos pilas y pocas operaciones | Algoritmos, estructuras de datos |
+| [minitalk](./minitalk) | Chat cliente-servidor mediante señales Unix | Procesos, señales, operaciones con bits |
+| [ft_printf](./ft_printf) | Mi versión de `printf` | Funciones variádicas, conversión de números |
+| [get_next_line](./get_next_line) | Lee un archivo línea a línea | Descriptores, buffers, variables estáticas |
+| [libft](./libft) | Mi biblioteca de funciones en C | Punteros, cadenas, memoria dinámica |
 
-Los trabajos de esta tabla están confirmados como terminados por la autora. Ese estado académico no garantiza que cada copia publicada compile o esté libre de errores; consulta los resultados de revisión de cada directorio.
+## Cómo probarlos
 
-## Otros trabajos del repositorio
+Cada carpeta es independiente y su README explica cómo compilarla. Hacen falta `make` y un compilador de C.
 
-- [pipex](./pipex): copia histórica incompleta. La versión final ya no está disponible; no se incluye entre los trabajos destacados.
+```sh
+git clone https://github.com/Barbafebles/42-course.git
+cd 42-course/push_swap
+make
+./push_swap 3 2 1
+```
 
-> Algunos directorios pueden contener archivos de prueba o versiones de trabajo. Este repositorio refleja un proceso de aprendizaje y no pretende ser una colección de productos finales.
+Las pruebas automáticas de `libft` (`ft_calloc`), `ft_printf` y `get_next_line` funcionan en Linux y macOS:
 
-## Sobre 42 Madrid
+```sh
+python3 tests/regression.py
+```
 
-42 utiliza una metodología de aprendizaje práctico, colaboración y revisión entre estudiantes (*peer-to-peer*).
-
-## Compilación
-
-Cada trabajo tiene sus propias instrucciones; no hay una compilación global del repositorio. Los requisitos y resultados están documentados en los README de cada directorio.
-
+Los ejercicios de la prueba de acceso están en [42m-piscine](https://github.com/Barbafebles/42m-piscine).

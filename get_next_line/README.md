@@ -1,19 +1,36 @@
-# get_next_line — 42 Madrid
+# get_next_line
 
-Trabajo formativo terminado, según confirmación de la autora. La función `get_next_line(fd)` devuelve la siguiente línea de un descriptor de archivo, conservando el salto de línea cuando existe. Devuelve `NULL` cuando no obtiene una línea.
+Función que devuelve la siguiente línea de un archivo cada vez que se llama, y `NULL` al terminar. Lee en bloques de `BUFFER_SIZE` bytes. Está pensada para leer un archivo a la vez.
 
-## Conceptos
+## Uso
 
-`read`, descriptores, buffers, memoria dinámica y conservación de datos entre llamadas con una variable estática. Esta versión conserva un único estado: no está diseñada para alternar varios descriptores.
+```c
+#include "get_next_line.h"
+#include <fcntl.h>
+#include <stdio.h>
 
-## Compilar y utilizar
+int	main(void)
+{
+	int		fd = open("texto.txt", O_RDONLY);
+	char	*line;
 
-No hay Makefile ni programa principal activo. Desde este directorio:
-
-```sh
-cc -Wall -Wextra -Werror -D BUFFER_SIZE=42 -I. ejemplo.c get_next_line.c get_next_line_utils.c -o ejemplo
-./ejemplo
+	while ((line = get_next_line(fd)))
+	{
+		printf("%s", line);
+		free(line);
+	}
+	close(fd);
+	return (0);
+}
 ```
 
-`ejemplo.c` debe incluir `get_next_line.h`, abrir el archivo y llamar a la función hasta recibir `NULL`. Cada línea devuelta debe liberarse con `free`; el descriptor debe cerrarse con `close`. El `main` comentado del fuente es una prueba histórica y no debe activarse tal cual: no termina al llegar a `NULL`.
-  
+```sh
+cc -D BUFFER_SIZE=42 main.c get_next_line.c get_next_line_utils.c -o gnl
+./gnl
+```
+
+## Qué aprendí
+
+- Leer con `read` y descriptores de archivo.
+- Conservar datos entre llamadas con una variable estática.
+- Liberar la memoria también cuando algo falla.
