@@ -10,11 +10,9 @@ a.out
 obj/
 objs/
 /so_long/so_long
-/push_swap_final/push_swap
-/pipex/pipex
-/minitalk final/client
-/minitalk final/server
-/philo/philo
+/push_swap/push_swap
+/minitalk/client
+/minitalk/server
 /so_long/MLX42/build/
 
 # Local Python test cache
